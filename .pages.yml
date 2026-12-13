@@ -1,0 +1,98 @@
+# Pannello di modifica (Pages CMS, app.pagescms.org): cosa può cambiare Jude e dove finisce nel sito.
+media:
+  input: assets/uploads
+  output: /assets/uploads
+  extensions: [jpg, jpeg, png, webp]
+
+content:
+  - name: sito
+    label: Contenuti del sito
+    type: file
+    path: content.json
+    format: json
+    fields:
+      - name: nome
+        label: Nome
+        type: string
+        description: Il nome grande nel Prologo.
+      - name: sottotitolo
+        label: Sottotitolo
+        type: string
+        description: La scritta sotto il nome nel Prologo (es. la donna pirata).
+      - name: foto_copertina
+        label: Foto del Prologo
+        type: image
+        description: La foto nella cornice di corda. Meglio verticale (circa 4:5), in JPG o PNG.
+
+      - name: bio
+        label: Biografia (Atto I)
+        type: text
+        description: Il testo dell'Atto I. Non troppo lungo, così sta tutto nel cartellone.
+
+      - name: uscita
+        label: Canzoni (Atto II)
+        type: object
+        fields:
+          - name: titolo
+            label: Titolo dell'ultima uscita
+            type: string
+            description: Il titolo scritto sulla pergamena.
+          - name: spotify
+            label: Link Spotify
+            type: string
+          - name: apple_music
+            label: Link Apple Music
+            type: string
+          - name: deezer
+            label: Link Deezer
+            type: string
+          - name: amazon_music
+            label: Link Amazon Music
+            type: string
+          - name: beatport
+            label: Link Beatport
+            type: string
+          - name: tidal
+            label: Link Tidal
+            type: string
+          - name: youtube
+            label: Link YouTube
+            type: string
+
+      - name: concerti
+        label: Concerti (Atto III)
+        type: object
+        list: true
+        description: Un biglietto per ogni concerto, nell'ordine dell'elenco.
+        fields:
+          - name: data
+            label: Data
+            type: date
+            default: ""
+            options:
+              format: yyyy-MM-dd
+            description: Sul biglietto appare come "12 Gennaio".
+          - name: locale
+            label: Locale
+            type: string
+          - name: citta
+            label: Città
+            type: string
+          - name: mappa
+            label: Link della mappa (facoltativo)
+            type: string
+            description: Incolla il link di Google Maps del posto. Se lo lasci vuoto, la mappa cerca da sola locale e città.
+
+      - name: email
+        label: Email per i contatti (Atto IV)
+        type: string
+      - name: social
+        label: Social (Atto IV)
+        type: object
+        fields:
+          - name: instagram
+            label: Link Instagram
+            type: string
+          - name: facebook
+            label: Link Facebook
+            type: string

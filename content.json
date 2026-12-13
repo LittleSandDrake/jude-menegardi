@@ -1,0 +1,59 @@
+{
+  "nome": "Jude Menegardi",
+  "sottotitolo": "la donna pirata",
+  "foto_copertina": "assets/foto-prologo.webp",
+  "bio": "Jude Menegardi, per tutti la “Donna Pirata”. Cantautrice e chitarrista diplomata al liceo musicale di Parma prosegue gli studi tra accademie e master, passando anche per Area Sanremo e Amici. Nella sua musica mostra due anime, Giulia è sensibile e introspettiva mentre La Donna Pirata ribelle pronta a lottare per la propria libertà.",
+  "uscita": {
+    "titolo": "Parco Immagine",
+    "spotify": "https://open.spotify.com/intl-it/artist/33Dut5UKh6cmlMeTKf6f8k",
+    "apple_music": "https://music.apple.com/it/artist/jude-menegardi/1424530156",
+    "deezer": "https://www.deezer.com/it/artist/49925972",
+    "amazon_music": "https://music.amazon.com/artists/B07GBJVJZ7/jude-menegardi",
+    "beatport": "https://www.beatport.com/it/artist/jude-menegardi/1299024",
+    "tidal": "https://tidal.com/artist/jude-menegardi/15093776",
+    "youtube": "https://www.youtube.com/@judemenegardithepirate"
+  },
+  "concerti": [
+    {
+      "data": "",
+      "locale": "",
+      "citta": "",
+      "mappa": ""
+    },
+    {
+      "data": "",
+      "locale": "",
+      "citta": "",
+      "mappa": ""
+    },
+    {
+      "data": "",
+      "locale": "",
+      "citta": "",
+      "mappa": ""
+    },
+    {
+      "data": "",
+      "locale": "",
+      "citta": "",
+      "mappa": ""
+    },
+    {
+      "data": "",
+      "locale": "",
+      "citta": "",
+      "mappa": ""
+    },
+    {
+      "data": "",
+      "locale": "",
+      "citta": "",
+      "mappa": ""
+    }
+  ],
+  "email": "la-tua-email@esempio.it",
+  "social": {
+    "instagram": "https://www.instagram.com/jude_the_pirate/",
+    "facebook": "https://www.facebook.com/Jude.Menegardi"
+  }
+}

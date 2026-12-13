@@ -1,0 +1,205 @@
+/* VOICE: a velvet-and-gilt evening at a pirate puppet theatre, warm and a little magical
+   IDEA: a real teatrino: carved proscenium, curtains, painted backdrops, a playbill on strings, tickets as the menu
+   PICTURE: the stage itself, hand-painted layers moving at different depths
+   COLOUR and TYPE: crimson velvet, antique gold, night blue, parchment; Rye on the bills, IM Fell English for reading
+   LAYOUT: the theatre fills the screen with the tickets under it; on phones the stage runs full height under the crest */
+
+:root{--nav:clamp(112px,13.5vh,128px);--ink:#2b1a10;--red:#7d1222;--gold:#c9a24a;--paper:#efe3c4;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0b0303;overflow:hidden}
+body{font:16px/1.5 'IM Fell English',Georgia,serif;color:#f3e6c4;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* hall and theatre */
+.hall{position:fixed;inset:0;display:grid;grid-template-rows:minmax(0,1fr) var(--nav);background:radial-gradient(ellipse 90% 70% at 50% 35%,#3b1313 0%,#1b0808 55%,#0b0303 100%)}
+.theatre{position:relative;width:100%;height:100%;--side:clamp(58px,6.6vw,118px);--beam:clamp(62px,9.5vh,104px);--sill:clamp(16px,2.8vh,30px)}
+/* the proscenium, rebuilt from pieces of the painted one: beam with the crest, two columns, the sill */
+.frame{position:absolute;inset:0;z-index:5;pointer-events:none}
+.f-top{position:absolute;left:0;right:0;top:0;height:var(--beam);display:flex;flex-direction:column;box-shadow:0 6px 14px rgba(0,0,0,.55)}
+.f-mh{height:34%;background:url(assets/f-mold-h.webp) center/100% 100%}
+.f-band{flex:1;background:url(assets/f-band.webp) 0 0/auto 100% repeat-x;box-shadow:inset 0 -3px 5px rgba(0,0,0,.45)}
+.f-side{position:absolute;top:var(--beam);bottom:var(--sill);width:var(--side);display:flex;box-shadow:5px 0 14px rgba(0,0,0,.5)}
+.f-side.l{left:0}.f-side.r{right:0;transform:scaleX(-1)}
+.f-mv{width:28%;background:url(assets/f-mold-v.webp) center/100% 100%}
+.f-col{flex:1;display:flex;flex-direction:column}
+.f-cap{aspect-ratio:80/48;background:url(assets/f-cap.webp) center/100% 100%}
+.f-shaft{flex:1;background:url(assets/f-shaft.webp) 0 0/100% auto repeat-y}
+.f-base{aspect-ratio:80/56;background:url(assets/f-base.webp) center/100% 100%}
+.f-bot{position:absolute;left:0;right:0;bottom:0;height:var(--sill);background:url(assets/f-sill.webp) center/100% 100%;box-shadow:0 -4px 10px rgba(0,0,0,.5)}
+.f-crest{position:absolute;left:50%;top:calc(var(--beam) * .04);translate:-50% 0;height:calc(var(--beam) * 1.7);aspect-ratio:452/208;background:url(assets/f-crest.webp) center/100% 100% no-repeat;filter:drop-shadow(0 8px 10px rgba(0,0,0,.6))}
+.opening{position:absolute;left:var(--side);right:var(--side);top:var(--beam);bottom:var(--sill);overflow:hidden;container-type:size;background:#0f1730;z-index:1;
+  --fk:1.9cqh;--fhk:4.7cqh;--ph:39cqh;--fr:2cqh;--cn:5cqh;--sw:27cqh;--fsalpa:2.7cqh;--fh1:4.9cqh;--fh2:4.4cqh;--fb:2.75cqh;--fbtn:2.3cqh;--mk:11cqh}
+
+/* scenes */
+.scene{position:absolute;inset:0;visibility:hidden}
+.scene.on{visibility:visible}
+.bd{position:absolute;inset:-4%;background-size:cover;background-position:var(--pos,center);will-change:transform}
+.bd::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 85% 75% at 50% 45%,transparent 55%,rgba(12,5,4,.5))}
+
+/* the playbill on its strings */
+.slot{position:absolute;top:15cqh;bottom:0;display:flex;align-items:flex-start;z-index:9;pointer-events:none}
+.slot.l{left:14%}.slot.r{right:14%}
+.bill{position:relative;height:78cqh;aspect-ratio:.86;pointer-events:auto;background:url(assets/10-locandina.webp) center/100% 100% no-repeat;filter:drop-shadow(0 16px 22px rgba(0,0,0,.5));transform-origin:50% -40%}
+.bill::before,.bill::after{content:"";position:absolute;bottom:98.4%;width:2px;height:80cqh;background:linear-gradient(rgba(230,214,176,0),rgba(230,214,176,.8) 70%)}
+.bill::before{left:6.6%}.bill::after{left:92.8%}
+.bi{position:absolute;left:12%;right:12%;top:10%;bottom:8%;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:1.3cqh;text-align:center;color:var(--ink);overflow:auto;scrollbar-width:thin;scrollbar-color:#b89a6a transparent}
+.k{margin:0;font:var(--fk)/1.25 'IM Fell English SC',Georgia,serif;letter-spacing:.14em;color:#8b2e16}
+.t1{margin:0;font:var(--fh1)/1.05 Rye,Georgia,serif;text-wrap:balance;color:var(--ink)}
+.kbig{margin:0;font:var(--fhk)/1.05 Rye,Georgia,serif;text-wrap:balance;color:var(--red);letter-spacing:.04em;text-transform:uppercase}
+.poster{flex:12 1 0;min-height:48px;max-height:var(--ph);height:auto;width:auto;aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden;padding:8%;border:.55cqh solid #b8893a;border-radius:48% 48% 1cqh 1cqh / 30% 30% 1cqh 1cqh;background:radial-gradient(circle at 50% 38%,#f5ecd4,#d6c094);box-shadow:0 0 0 .35cqh var(--ink),inset 0 0 2.4cqh rgba(60,35,15,.35),0 1cqh 2cqh rgba(0,0,0,.25);font:italic var(--fk) 'IM Fell English',Georgia,serif;color:#6b4e33;text-align:center}
+.poster:has(img){position:relative;overflow:visible;margin:.4cqh 0 0;padding:0;border:0;border-radius:0;aspect-ratio:var(--r,.8);background:#2b1a10;box-shadow:0 1cqh 2.2cqh rgba(40,20,10,.45)}
+.poster:has(img)::after{content:"";position:absolute;inset:0;border:1px solid transparent;border-image:url(assets/f-cornice.webp) 64 / calc(8% * var(--r,.8)) 8% stretch;pointer-events:none}
+.poster img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+#sc-prologo .bi{top:13.5%;bottom:8.4%;justify-content:flex-start}
+.salpa-wrap{flex:1 1 auto;min-height:calc(var(--sw) / 2.93 + 1.6cqh);width:100%;display:grid;place-items:center}
+.t1 + .sub{font-size:calc(var(--fb) * 1.3)}
+.salpa{position:relative;flex:none;width:var(--sw);aspect-ratio:720/246;padding:0;border:0;background:url(assets/14-salpa.webp) center/100% 100% no-repeat;cursor:pointer;filter:drop-shadow(0 .6cqh .8cqh rgba(40,20,10,.45));transition:transform .15s,filter .2s}
+.salpa span{position:absolute;inset:0;display:grid;place-items:center;font:var(--fsalpa) Rye,Georgia,serif;letter-spacing:.06em;color:#f3dfa8;text-shadow:0 1px 0 #3a0a10,0 0 8px rgba(0,0,0,.35)}
+.salpa:hover{filter:brightness(1.1) drop-shadow(0 .8cqh 1cqh rgba(40,20,10,.5));transform:translateY(-1px)}
+.salpa:active{transform:translateY(1px) scale(.98)}
+.salpa:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:12px}
+.t2{margin:0;font:var(--fh2)/1.06 Rye,Georgia,serif;text-wrap:balance;color:var(--ink)}
+.sub{margin:0;font:italic var(--fb)/1.35 'IM Fell English',Georgia,serif;color:#5a3f28}
+.p{margin:0;font-size:var(--fb);line-height:1.45;text-wrap:pretty}
+.rel{margin:0;font:calc(var(--fb)*1.2)/1.15 Rye,Georgia,serif;color:var(--red);text-wrap:balance}
+/* Act II: the latest release on an unrolled scroll, then the platforms */
+.rel-area{flex:1 1 auto;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.6cqh}
+.scroll{--a:2.5;container-type:inline-size;position:relative;flex:1 1 0;min-height:0;max-height:32cqh;max-width:100%;aspect-ratio:var(--a);border:1px solid transparent;border-image:url(assets/16-pergamena.webp) 0 108 fill / 0 calc(18.65% / var(--a)) stretch;filter:drop-shadow(0 .7cqh 1cqh rgba(60,35,15,.3))}
+.sc-in{position:absolute;inset:18% 10.5% 17%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5cqh;text-align:center}
+.sc-k{margin:0;font:var(--fk)/1.2 'IM Fell English SC',Georgia,serif;letter-spacing:.14em;color:#8b2e16}
+.scroll .sc-k{font-size:3.3cqi}
+.scroll .rel{font-size:6.8cqi}
+.scroll .rel.long{font-size:5.2cqi}
+.tags{container-type:inline-size;display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:1fr;gap:1.1cqh 1.2cqh;width:100%}
+.tag:nth-child(1){grid-column:2/4}.tag:nth-child(2){grid-column:4/6}.tag:nth-child(3){grid-column:1/3}.tag:nth-child(4){grid-column:3/5}.tag:nth-child(5){grid-column:5/7}.tag:nth-child(6){grid-column:2/4}.tag:nth-child(7){grid-column:4/6}
+.tag{--f:calc((100cqi - 2.4cqh) / 3 / 8.6);display:grid;white-space:nowrap;place-items:center;min-height:calc(var(--f) * 3.35);padding:calc(var(--f) * .67) calc(var(--f) * .65);border:1px solid transparent;border-image:url(assets/17-targhetta.webp) 43 84 44 fill / calc(var(--f) * .67) calc(var(--f) * 1.31) stretch;font:var(--f)/1.02 'IM Fell English SC',Georgia,serif;letter-spacing:.05em;color:#f6e2ae;text-shadow:0 1px 1px rgba(0,0,0,.7);text-decoration:none;text-align:center;filter:drop-shadow(0 .35cqh .45cqh rgba(40,20,10,.4));transition:filter .2s,transform .15s}
+a.tag:hover{filter:brightness(1.16) drop-shadow(0 .35cqh .45cqh rgba(40,20,10,.4));transform:translateY(-1px)}
+a.tag:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.orn{display:block;width:62%;color:#8b2e16}.orn svg{display:block;width:100%;height:auto}
+.cta{margin-top:.6cqh;display:inline-flex;align-items:center;gap:.6em;min-height:44px;padding:.5em 1.3em;background:var(--red);color:#f6ead0;border:2px solid var(--ink);border-radius:2px;font:var(--fbtn) Rye,Georgia,serif;letter-spacing:.04em;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.cta:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.back{min-height:44px;padding:.3em .6em;background:none;border:0;font:italic var(--fk) 'IM Fell English',Georgia,serif;color:#5a3f28;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.back.go{font-size:calc(var(--fk) * 1.4);flex:none}
+#sc-covo .bi,#sc-canzoni .bi{top:13.5%;bottom:8.4%;justify-content:flex-start}
+.bio{flex:1 1 auto;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.3cqh}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:.9cqh}
+.pill{display:inline-flex;align-items:center;min-height:36px;padding:.2em .95em;border:1.5px solid var(--ink);border-radius:99px;color:var(--ink);text-decoration:none;font:var(--fk) 'IM Fell English SC',Georgia,serif;letter-spacing:.06em;white-space:nowrap}
+a.pill:hover{background:var(--ink);color:var(--paper)}
+.pill.empty{border-style:dashed;color:#6b4e33}
+.cta:focus-visible,.pill:focus-visible,.back:focus-visible,.mail:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.cameo{flex:none;width:42%;aspect-ratio:3/4;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 38%,#f5ecd4,#d6c094);border:.55cqh solid #b8893a;box-shadow:0 0 0 .35cqh var(--ink),inset 0 0 2.4cqh rgba(60,35,15,.35);font:italic var(--fk) 'IM Fell English',Georgia,serif;color:#6b4e33;padding:8%}
+.cameo img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.cameo:has(img){padding:0}
+.dates{width:100%;display:flex;flex-direction:column;border-top:1.5px solid var(--ink)}
+.dt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.5cqh 1.4cqh;align-items:baseline;padding:1.1cqh 0;border-bottom:1px dashed rgba(43,26,16,.5);text-align:left}
+.dt b{font:400 var(--fb) Rye,Georgia,serif;color:#8b2e16;white-space:nowrap}
+.dt span{font-size:var(--fb);line-height:1.3}
+.dt .pill{grid-column:1/-1;justify-self:start}
+.mail{font:calc(var(--fh2)*.74)/1.2 Rye,Georgia,serif;color:var(--red);overflow-wrap:anywhere;text-decoration:none;border-bottom:1.5px solid currentColor}
+
+/* front of stage */
+.waves{position:absolute;left:-8%;right:-8%;bottom:0;height:30cqh;z-index:8;pointer-events:none}
+.wv{position:absolute;left:0;right:0;background:url(assets/07-onde.webp) 0 100%/auto 100% repeat-x;will-change:transform}
+.wv.a{bottom:8cqh;height:14cqh;filter:brightness(.58) saturate(.85)}
+.wv.b{bottom:-1.5cqh;height:17cqh}
+.glow{position:absolute;inset:0;z-index:11;pointer-events:none;background:radial-gradient(ellipse 75% 34% at 50% 104%,rgba(255,196,110,.3),transparent 70%),radial-gradient(ellipse 120% 95% at 50% 50%,transparent 60%,rgba(8,3,3,.55))}
+.valance{position:absolute;left:-3%;right:-3%;top:-1cqh;height:18cqh;z-index:12;pointer-events:none;background:url(assets/03-mantovana.webp) 50% 100%/100% auto no-repeat;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+.cur{position:absolute;top:-3cqh;height:calc(100% + 3cqh);width:51%;z-index:10;pointer-events:none;--fold:0}
+.cur.l{left:0}.cur.r{right:0;transform:scaleX(-1)}
+.strip{position:absolute;top:0;bottom:0;overflow:hidden;box-shadow:-10px 0 16px rgba(0,0,0,calc(var(--fold) * .5))}
+.strip i{position:absolute;top:0;bottom:0;background:url(assets/02-sipario.webp) 0 0/auto 100% repeat-x}
+.strip::after{content:"";position:absolute;inset:0;opacity:var(--fold);background:linear-gradient(90deg,rgba(0,0,0,.4),transparent 38%,transparent 72%,rgba(0,0,0,.22))}
+.wheel{position:absolute;z-index:13;left:50%;top:50%;translate:-50% -50%;width:min(40cqh,50cqw);aspect-ratio:1;opacity:0;pointer-events:none;filter:drop-shadow(0 0 2.4cqh rgba(255,214,140,.35)) drop-shadow(0 1.4cqh 1.6cqh rgba(0,0,0,.7))}
+.wheel img{display:block;width:100%;height:100%}
+.foot{position:absolute;left:3%;right:3%;bottom:-2cqh;z-index:14;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
+.foot img{height:10cqh;width:auto;filter:drop-shadow(0 -4px 10px rgba(255,190,100,.35))}
+
+/* the route bar: a strip of the treasure map, the ship sails along it */
+.rotta{position:relative;height:var(--nav);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;background:#0b0303}
+.rotta::-webkit-scrollbar{display:none}
+.rt-in{position:relative;height:100%;min-width:max(100%,980px);--med:clamp(42px,3.8vw,54px);background:url(assets/rotta.webp) center/100% 100% no-repeat;box-shadow:inset 0 12px 18px -12px rgba(0,0,0,.7)}
+.rt-route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rt-route path{fill:none;stroke:#7a1f1f;stroke-width:2.4;stroke-dasharray:9 7;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.8}
+.st{position:absolute;top:42%;translate:-50% calc(var(--med) / -2);display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;border:0;background:none;cursor:pointer}
+.st-med{width:var(--med);aspect-ratio:1;border-radius:50%;background-size:240% auto;background-repeat:no-repeat;border:3px solid var(--gold);box-shadow:0 0 0 2px #3a2414,0 4px 8px rgba(0,0,0,.4),inset 0 0 8px rgba(0,0,0,.45);transition:transform .25s,box-shadow .25s}
+.st-lab{white-space:nowrap;padding:1px 9px;background:rgba(243,233,207,.94);border:1px solid #3a2414;box-shadow:0 2px 5px rgba(0,0,0,.3);color:var(--ink);line-height:1.35}
+.st-lab b{font:400 clamp(12.5px,1vw,15px) Rye,Georgia,serif}
+.st-lab .nn{color:#8b2e16;margin-right:.35em}
+.st-lab i{font:italic clamp(11.5px,.9vw,13.5px) 'IM Fell English',Georgia,serif;color:#5a3f28;margin-left:.4em}
+.st:hover .st-med,.st:focus-visible .st-med{transform:scale(1.08)}
+.st.on .st-med{border-color:#f0d28a;box-shadow:0 0 0 2px #3a2414,0 0 16px rgba(255,205,120,.9)}
+.st.on .st-lab{background:#7d1222;border-color:#3a2414}
+.st.on .st-lab b,.st.on .st-lab i,.st.on .st-lab .nn{color:#f6ead0}
+.st:focus-visible{outline:none}.st:focus-visible .st-lab{outline:3px solid #f0d28a;outline-offset:2px}
+.rt-ship{position:absolute;width:clamp(58px,5.4vw,80px);aspect-ratio:480/406;translate:-50% -74%;pointer-events:none;--side:-1;--gap:calc(var(--med) / 2 + 6px);z-index:2}
+.rt-ship .so{width:100%;height:100%;transform:translateX(calc(var(--side) * (50% + var(--gap))))}
+.rt-ship .sf,.rt-ship img{display:block;width:100%;height:100%}
+.rt-ship img{transform-origin:50% 85%;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+
+/* concerts, one per ticket */
+.slot.big{top:11cqh}
+.slot.big .bill{height:86cqh;aspect-ratio:.94}
+#sc-date .bi{top:13.5%;bottom:8.4%;justify-content:flex-start;overflow:hidden}
+#sc-tesoro .bi{top:13.5%;bottom:8.4%;justify-content:flex-start}
+.contact{flex:1 1 auto;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2cqh}
+.contact .tags{margin-top:1.2cqh}
+.tixs{flex:1 1 0;min-height:0;width:80%;display:flex;flex-direction:column;padding:1.6cqh 4% 2.4cqh;overflow-y:auto;overscroll-behavior:contain;-webkit-mask:linear-gradient(transparent,#000 2.2cqh,#000 calc(100% - 3.2cqh),transparent);mask:linear-gradient(transparent,#000 2.2cqh,#000 calc(100% - 3.2cqh),transparent)}
+.tixs:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tixs::-webkit-scrollbar{width:6px}.tixs::-webkit-scrollbar-track{background:rgba(120,90,50,.12);border-radius:3px;margin:2.4cqh 0}.tixs::-webkit-scrollbar-thumb{background:#a8875a;border-radius:3px}
+@supports not selector(::-webkit-scrollbar){.tixs{scrollbar-width:thin;scrollbar-color:#a8875a rgba(120,90,50,.12)}}
+.tix{position:relative;isolation:isolate;flex:none;width:100%;aspect-ratio:640/251}
+.tix::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/11-biglietto.webp) center/100% 100% no-repeat;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.tix-n,.tix-m{z-index:1}
+.tix + .tix{margin-top:-1.6cqh}
+.tix:nth-child(odd){rotate:-1.2deg}.tix:nth-child(even){rotate:1deg}
+.tix-n{position:absolute;left:3.5%;width:20%;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2em;color:var(--red);line-height:1}
+.tix-n small{font:italic var(--fk) 'IM Fell English',Georgia,serif}
+.tix-n b{font:400 calc(var(--fb) * 1.25) Rye,Georgia,serif}
+.tix-m{position:absolute;left:31%;right:6.5%;top:19%;bottom:17%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3cqh;text-align:center}
+.tix-d{font:400 calc(var(--fb) * .94)/1.1 Rye,Georgia,serif;color:var(--red)}
+.tix-l{font-size:calc(var(--fb) * .92);line-height:1.2;color:var(--ink)}
+.tix-a{display:inline-flex;align-items:center;min-height:22px;font:var(--fk) 'IM Fell English SC',Georgia,serif;letter-spacing:.08em;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.tix-a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tix-a:hover{color:var(--red)}
+
+/* loader */
+.loader{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:14px;background:#0b0303;color:#e9cf8f;transition:opacity .9s}
+.loader-t{margin:0;font:clamp(34px,6vw,64px) Rye,Georgia,serif}
+.loader-s{margin:0;font:italic 17px 'IM Fell English',Georgia,serif;color:#cbb58a}
+.loader-bar{width:min(260px,60vw);height:2px;background:rgba(233,207,143,.2)}
+.loader-bar span{display:block;height:100%;width:0;background:#e9cf8f;transition:width .2s}
+.loader.done{opacity:0;pointer-events:none}
+
+/* phones and portrait screens */
+@media (max-aspect-ratio:1/1),(max-width:700px){
+  :root{--nav:112px}
+  .theatre{--side:12px;--beam:58px;--sill:14px}
+  .f-col{display:none}.f-mv{width:100%}
+  .f-crest{height:calc(var(--beam) * 1.6)}
+  .opening{--bw:min(94cqw,64cqh);--fk:calc(var(--bw) * .034);--fhk:calc(var(--bw) * .064);--ph:calc(var(--bw) * .47);--sw:calc(var(--bw) * .49);--fsalpa:calc(var(--bw) * .051);--fr:calc(var(--bw) * .032);--fh1:calc(var(--bw) * .079);--fh2:calc(var(--bw) * .07);--fb:calc(var(--bw) * .0426);--fbtn:calc(var(--bw) * .0415)}
+  .cameo{width:32%}
+  .rel-area{gap:1.3cqh}
+  .tags{gap:.8cqh 1.1cqh}
+  .tag{--f:calc((100cqi - 2.2cqh) / 3 / 6);white-space:normal;min-height:max(40px,calc(var(--f) * 3.45))}
+  .scroll{max-height:calc(var(--bw) * .36)}
+  .sc-in{inset:18% 10% 17%}
+  .scroll .sc-k{font-size:4.2cqi}
+  .scroll .rel{font-size:8.4cqi}
+  .scroll .rel.long{font-size:6.4cqi}
+  .bd{inset:-2% -3%;background-size:auto 58cqh;background-position:var(--fx,50%) 0;background-repeat:no-repeat;background-color:#121a2e}
+  .slot,.slot.l,.slot.r{left:0;right:0;top:auto;bottom:4cqh;justify-content:center}
+  .bill{height:min(64cqh,90cqw)}
+  .valance{height:13cqh}
+  .foot img{height:7.5cqh}.foot img:nth-child(n+5){display:none}
+    .pl-t{font-size:6.2cqw}.pl-s{font-size:3.6cqw}  .rt-in{--med:44px}
+  .slot.big .bill{width:min(94cqw,82cqh * .78);height:min(82cqh,min(94cqw,82cqh * .78) / .7);aspect-ratio:auto}
+  .tixs{width:96%;padding:1.4cqh 3% 2.4cqh}
+  .tix-d{font-size:calc(var(--bw) * .039)}.tix-l{font-size:calc(var(--bw) * .036)}.tix-n b{font-size:calc(var(--bw) * .049)}.tix-n small{font-size:calc(var(--bw) * .03)}
+  .tix-a{font-size:calc(var(--bw) * .032);min-height:24px}
+  .slot.big .k{letter-spacing:.06em}
+}
+@media (max-aspect-ratio:1/1) and (max-height:720px),(max-width:700px) and (max-height:720px){
+  /* short phones: slightly smaller plaques leave room for the scroll */
+  .tag{--f:calc((100cqi - 2.2cqh) / 3 / 6.8)}
+}
